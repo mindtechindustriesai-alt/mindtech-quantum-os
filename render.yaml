@@ -2,8 +2,12 @@
   - type: web
     name: mindtech-quantum-api
     runtime: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn mindtech.api.simple_app:app --host 0.0.0.0 --port \
+    buildCommand: |
+      apt-get update
+      apt-get install -y cmake build-essential
+      pip install --upgrade pip
+      pip install --no-cache-dir --no-binary qiskit-aer -r requirements.txt
+    startCommand: uvicorn mindtech.api.simple_app:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.13.0
