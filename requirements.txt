@@ -1,0 +1,8 @@
+﻿fastapi==0.115.12
+uvicorn==0.34.0
+qiskit==1.4.2
+qiskit-aer==0.15.1
+numpy==2.2.4
+pandas==2.2.3
+python-jose[cryptography]==3.5.0
+aiohttp==3.11.14
